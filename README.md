@@ -36,7 +36,7 @@ The goal of this package is to provide controllers for winches that consist of a
 <details>
   <summary>Installation of Julia</summary>
 
-Install Julia 1.12 or later. If you do not have Julia installed yet, please read [Installing Julia 1.13 and VSCode](https://ufechner7.github.io/2026/10/24/installing-julia-1.13-and-vscode.html).
+Install Julia 1.12, 1.13 or 1.14. If you do not have Julia installed yet, please read [Installing Julia 1.13 and VSCode](https://ufechner7.github.io/2026/10/24/installing-julia-1.13-and-vscode.html).
 
 </details>
 
@@ -87,11 +87,11 @@ Then run the installation script:
 ```bash
 bin/install
 ```
-It asks which Julia version to use (1.12 or 1.13), installs the matching default manifest,
+It asks which Julia version to use (1.12, 1.13, 1.14 or 1.14+opt), installs the matching default manifest,
 instantiates and precompiles the main, examples, test and docs projects and runs the tests.
 `bin/install --help` lists its options, for example `--update` to update all packages instead of
 using the default manifest. `bin/update_default_manifests` updates the default manifests for
-Julia 1.12 and 1.13; it stops at the first version whose installation or tests fail.
+Julia 1.12, 1.13 and 1.14; it stops at the first version whose installation or tests fail.
 </details>
 
 ### Running the examples

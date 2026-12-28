@@ -9,9 +9,16 @@ if [[ $(basename $(pwd)) == "bin" ]]; then
     cd ..
 fi
 
-for julia_major in 1.12 1.13; do
-    echo "Updating the manifest for Julia ${julia_major}..."
-    ./bin/install --update -y --version "${julia_major}"
+installed=$(juliaup status 2>/dev/null | awk '{print ($1 == "*") ? $2 : $1}')
+
+for julia_major in 1.12 1.13 1.14; do
+    # Use the optimized build, e.g. 1.14+opt, if only that one is installed
+    channel="${julia_major}"
+    if ! grep -qxF "${channel}" <<< "$installed" && grep -qxF "${channel}+opt" <<< "$installed"; then
+        channel="${channel}+opt"
+    fi
+    echo "Updating the manifest for Julia ${julia_major}, using the channel ${channel}..."
+    ./bin/install --update -y --version "${channel}"
     cp "Manifest-v${julia_major}.toml" "Manifest-v${julia_major}.toml.default"
     rm -rf ~/.julia/compiled/v${julia_major}/WinchControllers/
     echo "Updated Manifest-v${julia_major}.toml.default !"
