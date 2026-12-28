@@ -12,8 +12,8 @@ authors:
 repository-code: "https://github.com/OpenSourceAWE/WinchControllers.jl"
 url: "https://opensourceawe.github.io/WinchControllers.jl/dev"
 license: MIT
-version: "0.6.5"
-date-released: "2026-10-17"
+version: "0.6.7"
+date-released: "2026-12-28"
 keywords:
   - winch
   - controller

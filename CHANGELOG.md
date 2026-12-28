@@ -1,3 +1,7 @@
+### WinchControllers v0.6.7 2026-12-28
+#### Changed
+- `[compat]` of the main and docs projects accepts KiteUtils 0.15
+
 ### WinchControllers v0.6.6 2026-11-14
 #### Changed
 - `[compat]` of the main and docs projects accepts KiteUtils 0.14
