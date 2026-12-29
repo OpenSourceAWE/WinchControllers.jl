@@ -1,3 +1,12 @@
+### Unreleased
+#### Added
+- support for Julia 1.14, also for the optimized build, the juliaup channel `1.14+opt`: `bin/install` offers both,
+  `Manifest-v1.14.toml.default` is the default manifest, and CI tests it on Ubuntu, with its release candidate until 1.14.0 is out.
+
+#### Changed
+- `bin/update_default_manifests` also updates the manifest for Julia 1.14; it uses the channel `<version>+opt` if only
+  that one is installed
+
 ### WinchControllers v0.6.7 2026-12-28
 #### Changed
 - `[compat]` of the main and docs projects accepts KiteUtils 0.15

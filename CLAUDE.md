@@ -37,8 +37,8 @@ bootstraps Julia via juliaup, resolves/instantiates the root, `examples/`, `test
 Its options (`bin/install --help`): `--update` (`Pkg.update()` instead of the
 `Manifest-v<version>.toml.default`), `-y` (no questions) and `--version X.Y` / `+X.Y` (use
 that Julia for this run without changing the juliaup default); it always runs the tests.
-`bin/update_default_manifests` runs `bin/install --update -y --version X.Y` for 1.12 and 1.13
-and copies each resulting manifest to its `.default` file.
+`bin/update_default_manifests` runs `bin/install --update -y --version X.Y` for 1.12, 1.13 and
+1.14 (with the channel `1.14+opt` if only that one is installed) and copies each resulting manifest to its `.default` file.
 
 Docs build/doctest (mirrors the CI `docs` job):
 
@@ -51,8 +51,8 @@ julia --project=docs docs/make.jl
 
 Root `Project.toml` declares `[workspace] projects = ["examples", "docs", "test"]`, so
 each subproject keeps its own `Project.toml` but resolves against the single
-`Manifest-v1.12.toml`/`Manifest-v1.13.toml` at the root (Julia-version-specific). Only Julia
-1.12 and 1.13 are supported. `examples/Project.toml` sources
+`Manifest-v1.12.toml`/`Manifest-v1.13.toml`/`Manifest-v1.14.toml` at the root (Julia-version-specific). Only Julia
+1.12, 1.13 and 1.14 are supported. `examples/Project.toml` sources
 `WinchControllers` itself via `[sources] path = ".."`.
 
 ## Architecture

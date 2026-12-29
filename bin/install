@@ -13,7 +13,8 @@ print_usage() {
     echo "./install -y"
     echo "./install --yes"
     echo "./install --update -y"
-    echo "./install --version 1.12 | --version 1.13 | +1.12 | +1.13"
+    echo "./install --version 1.12 | --version 1.13 | --version 1.14 | --version 1.14+opt"
+    echo "./install +1.12 | +1.13 | +1.14 | +1.14+opt"
     echo "./install -h"
     echo "./install --help"
     echo
@@ -116,7 +117,9 @@ else
         echo "Which Julia version do you want to use?"
         echo "  1) Julia 1.12"
         echo "  2) Julia 1.13"
-        read -rp "Enter 1 or 2 [default: ${_default_choice}]: " _julia_choice
+        echo "  3) Julia 1.14"
+        echo "  4) Julia 1.14+opt"
+        read -rp "Enter 1, 2, 3 or 4 [default: ${_default_choice}]: " _julia_choice
     fi
 
     case "${_julia_choice}" in
@@ -126,11 +129,17 @@ else
         2)
             _desired_julia="1.13"
             ;;
+        3)
+            _desired_julia="1.14"
+            ;;
+        4)
+            _desired_julia="1.14+opt"
+            ;;
         "")
             _desired_julia="${_default_julia}"
             ;;
         *)
-            echo "Invalid choice: '${_julia_choice}'. Please enter 1 or 2."
+            echo "Invalid choice: '${_julia_choice}'. Please enter 1, 2, 3 or 4."
             exit 1
             ;;
     esac
@@ -176,9 +185,9 @@ if test -f "$SOFILE"; then
     rm -f "$SOFILE"
 fi
 
-# Only accept Julia 1.12 and 1.13
-if [[ $julia_major != "1.12" ]] && [[ $julia_major != "1.13" ]]; then
-    echo "Error: Julia $julia_major is not supported. Only Julia 1.12 and 1.13 are supported."
+# Only accept Julia 1.12, 1.13 and 1.14
+if [[ $julia_major != "1.12" ]] && [[ $julia_major != "1.13" ]] && [[ $julia_major != "1.14" ]]; then
+    echo "Error: Julia $julia_major is not supported. Only Julia 1.12, 1.13 and 1.14 are supported."
     echo "You can install Julia 1.12 with the following commands:"
     echo "juliaup add 1.12"
     echo "juliaup default 1.12"

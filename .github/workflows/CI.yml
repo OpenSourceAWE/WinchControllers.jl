@@ -31,6 +31,12 @@ jobs:
           - ubuntu-latest
         arch:
           - x64
+        include:
+          # 1.14 has no release yet: `prerelease` lets setup-julia take its release candidate.
+          - os: ubuntu-latest
+            arch: x64
+            version: '1.14'
+            prerelease: true
     steps:
       - uses: actions/checkout@v7
       - name: Install GLMakie system dependencies
@@ -43,6 +49,7 @@ jobs:
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
+          include-all-prereleases: ${{ matrix.prerelease == true }}
       - uses: julia-actions/cache@v3
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
